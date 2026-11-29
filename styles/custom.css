@@ -1,0 +1,74 @@
+/* CSS Mentor Nexus - design system
+   Navy #14243A | Slate #344B67 | Accent #3978D5 | Bg #F6F8FB | Surface #FFF | Text #263445 | Muted #718096 */
+:root {
+  --navy: #14243A; --slate: #344B67; --accent: #3978D5; --bg: #F6F8FB;
+  --surface: #FFFFFF; --text: #263445; --muted: #718096; --border: #E3E9F1; --radius: 14px;
+}
+html, body, .stApp, [class*="css"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.stApp { background: var(--bg); color: var(--text); }
+#MainMenu, footer { visibility: hidden; }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 2rem; padding-bottom: 6rem; max-width: 1100px; }
+h1, h2, h3, h4 { color: var(--navy); letter-spacing: -0.01em; }
+
+/* ---------- sidebar ---------- */
+[data-testid="stSidebar"] { background: var(--navy); border-right: none; }
+[data-testid="stSidebar"] * { color: #D6E0EE; }
+[data-testid="stSidebar"] .brand { font-size: 1.35rem; font-weight: 700; color: #FFFFFF; margin-bottom: 2px; }
+[data-testid="stSidebar"] .brand-sub { font-size: .8rem; color: #9FB3CC; line-height: 1.45; margin-bottom: 1.1rem; }
+[data-testid="stSidebar"] .side-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #7F95B2; margin: 1.2rem 0 .4rem; }
+[data-testid="stSidebar"] .status-row { display: flex; justify-content: space-between; font-size: .84rem; padding: 3px 0; }
+[data-testid="stSidebar"] .status-row b { color: #FFFFFF; font-weight: 600; }
+[data-testid="stSidebar"] .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #4ADE80; }
+[data-testid="stSidebar"] .dot.warn { background: #FBBF24; }
+[data-testid="stSidebar"] .dot.bad { background: #F87171; }
+[data-testid="stSidebar"] button { border-radius: 10px; text-align: left; justify-content: flex-start; transition: all .15s ease; }
+[data-testid="stSidebar"] button[kind="secondary"], [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
+  background: transparent; border: 1px solid transparent; color: #D6E0EE;
+}
+[data-testid="stSidebar"] button[kind="secondary"]:hover, [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
+  background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color: #FFFFFF;
+}
+[data-testid="stSidebar"] button[kind="primary"], [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {
+  background: var(--accent); border: 1px solid var(--accent); color: #FFFFFF;
+}
+
+/* ---------- hero + stat cards ---------- */
+.hero { background: linear-gradient(135deg, var(--navy), var(--slate)); border-radius: 18px; padding: 28px 32px; margin-bottom: 18px; }
+.hero h1 { color: #FFFFFF; font-size: 1.75rem; margin: 0 0 6px; }
+.hero p { color: #C9D6E8; margin: 0; font-size: 1rem; }
+.hero .tag { display: inline-block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #9CC0F5; margin-bottom: 8px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; transition: box-shadow .15s ease, transform .15s ease; }
+.stat-card:hover { box-shadow: 0 6px 18px rgba(20,36,58,.08); transform: translateY(-1px); }
+.stat-card .label { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stat-card .value { font-size: 1.55rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+.stat-card .value.small { font-size: 1.05rem; padding-top: 8px; }
+@media (max-width: 800px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } .hero { padding: 22px; } }
+
+/* ---------- cards / sections ---------- */
+.section-title { font-size: 1.05rem; font-weight: 650; color: var(--navy); margin: 6px 0 2px; }
+.section-sub { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+.format-chip { display: inline-block; background: #E9F0FB; color: var(--accent); border-radius: 999px; padding: 2px 11px; font-size: .78rem; font-weight: 600; margin: 0 6px 6px 0; }
+[data-testid="stFileUploader"] section { background: var(--surface); border: 1.5px dashed #B9C8DD; border-radius: var(--radius); }
+[data-testid="stFileUploader"] section:hover { border-color: var(--accent); }
+[data-testid="stDataFrame"] { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+
+/* ---------- buttons ---------- */
+.stButton > button, .stDownloadButton > button { border-radius: 10px; border: 1px solid var(--border); font-weight: 600; transition: all .15s ease; }
+.stButton > button:hover { border-color: var(--accent); color: var(--accent); }
+.stButton > button[kind="primary"], .stButton > button[data-testid="stBaseButton-primary"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.stButton > button[kind="primary"]:hover, .stButton > button[data-testid="stBaseButton-primary"]:hover { background: #2D65B8; color: #FFFFFF; }
+
+/* ---------- chat ---------- */
+[data-testid="stChatMessage"] { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 12px; }
+[data-testid="stChatInput"] { border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+.source-row { margin-top: 10px; }
+.source-label { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.source-chip { display: inline-block; background: #EEF3FA; border: 1px solid var(--border); color: var(--slate); border-radius: 8px; padding: 2px 9px; font-size: .8rem; margin: 3px 6px 0 0; }
+.chunk-meta { color: var(--muted); font-size: .8rem; margin-bottom: 6px; }
+.chunk-text { background: var(--bg); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-size: .88rem; white-space: pre-wrap; }
+.note { background: #FFF8E6; border: 1px solid #F3E2B0; color: #6B5313; border-radius: 10px; padding: 10px 14px; font-size: .9rem; }
+[data-testid="stExpander"] { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }

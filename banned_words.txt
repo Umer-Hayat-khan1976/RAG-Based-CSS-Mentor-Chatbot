@@ -1,0 +1,8 @@
+# CSS Mentor Nexus - banned words and phrases
+# One term or phrase per line. Lines starting with # and blank lines are ignored.
+# Matching is case-insensitive and whole-word (so "ass" would not match "class").
+# Edit this file any time; changes are picked up without restarting the app.
+idiot
+stupid
+moron
+shut up
